@@ -1,70 +1,165 @@
-# 30DayMapChallenge 2021
+# #30DayMapChallenge — 2021
 
-A collection of maps, geospatial workflows, and animations created for the [#30DayMapChallenge](https://github.com/tjukanovt/30DayMapChallenge) (originally created by Topi Tjukanov). The repository combines Python, R, Google Earth Engine, and QGIS workflows—primarily focused on Chilean and global geospatial datasets.
+A portfolio of static maps, 3D terrain scenes, and satellite time-series animations created for the [#30DayMapChallenge](https://github.com/tjukanovt/30DayMapChallenge) (2021 edition, initiated by Topi Tjukanov). The repository brings together **Python**, **R**, **QGIS**, and **Google Earth Engine** workflows, focusing primarily on Chilean geospatial datasets alongside global analyses.
 
-Additional datasets and project resources are available via [Google Drive](https://drive.google.com/drive/folders/1ECTE8wcxsj2rFyp0f8pB7K5HojM3LL0p?usp=sharing).
+> **External Datasets:** Large raw spatial layers under `data/` are excluded via `.gitignore` and hosted in this [Google Drive folder](https://drive.google.com/drive/folders/1ECTE8wcxsj2rFyp0f8pB7K5HojM3LL0p?usp=sharing).
+
+---
+
+## Challenge Index
+
+| Day | Theme | Map / Analysis | Primary Tools & Source | Data Source |
+| :--- | :--- | :--- | :--- | :--- |
+| **01** | Points | K-Means clustering (`k = 6`) of Chilean Wastewater Treatment Plants (PTA) | QGIS (`30DayMapChallenge.qgz`) | IDE Chile |
+| **02** | Lines | Logarithmic road-length classification on Easter Island (Rapa Nui) | Python (`main.ipynb` — `osmnx`), QGIS | OpenStreetMap |
+| **03** | Polygons | COVID-19 total deaths by commune in O'Higgins Region (as of 29-10-2021, Jenks) | QGIS (`30DayMapChallenge.qgz`) | MinCiencia, IDE Chile |
+| **04** | Hexagons | Hexagonal elevation grid (0–823 m) of Chiloé Province | QGIS (`30DayMapChallenge.qgz`) | SRTM, IDE Chile |
+| **05** | OpenStreetMap | Road intersection density per hexagon on Easter Island (Rapa Nui) | QGIS (`30DayMapChallenge.qgz`) | OpenStreetMap |
+| **06** | Red | Elevation contours (`<100 m` to `>500 m`) on Easter Island in a red palette | QGIS (`30DayMapChallenge.qgz`) | SRTM |
+| **07–08** | Green & Blue | Mental Disability Subsidy (Oct 2021) — beneficiaries & total amount (`m$`) across O'Higgins, Maule, Ñuble, and Biobío | Python (`main.ipynb`), QGIS | IPS, IDE Chile |
+| **09** | Monochrome | Grayscale shaded topographic relief of O'Higgins Region | QGIS (`30DayMapChallenge.qgz`) | SRTM |
+| **10** | Raster | Global ERA5 significant wave height (`swh`) & wave power animation frames | Python (`main.ipynb`), `ffmpeg` (`ffmpeg code.txt`) | Copernicus ERA5 (`cdsapi`) |
+| **11** | 3D | 3D topographic relief extrusion of O'Higgins Region | QGIS + `Qgis2threejs` (`maps/30DayMapChallenge11.html`) | SRTM |
+| **12** | Population | Block-level bivariate density (`<5` vs. `>65` years) in Concepción | Python (`main.ipynb`), QGIS | 2017 Chilean Census (INE) |
+| **13** | Natural Earth | Unsupervised K-Means clustering (`k = 3`, elbow method) of global ports | Python (`main.ipynb` — `scikit-learn`, `cartopy`) | Natural Earth (10m) |
+| **14–16** | Urban / Rural | 3×3 bivariate choropleth of rural vs. urban population in O'Higgins Region | R (`script/30DayMapChallenge.R`, `script/theme_map.R`) | 2017 Chilean Census (INE) |
+| **17** | Land | 1985–2019 Landsat NDVI time-series animation of Embalse Convento Viejo | Python (`notebooks/day17-18.ipynb` — GEE, `geemap`) | USGS Landsat |
+| **18** | Water | 1985–2019 Landsat false-color (NIR/R/G) water dynamics of Embalse Convento Viejo | Python (`notebooks/day17-18.ipynb` — GEE, `geemap`) | USGS Landsat |
+| **19** | Island(s) | Cloud-masked Sentinel-2 median RGB composite over Juan Fernández Archipelago | Python (`notebooks/day19.ipynb` — GEE, `geemap`) | Copernicus Sentinel-2 |
+
+---
 
 ## Map Gallery
 
-<p float="left">
-  <img src="maps/30DayMapChallengeDay01.png" alt="Day 01" width="260" />
-  <img src="maps/30DayMapChallengeDay02.png" alt="Day 02 - Lines" width="260" />
-  <img src="maps/30DayMapChallengeDay03.png" alt="Day 03" width="260" />
-  <img src="maps/30DayMapChallengeDay04.png" alt="Day 04" width="260" />
-  <img src="maps/30DayMapChallengeDay05.png" alt="Day 05" width="260" />
-  <img src="maps/30DayMapChallengeDay06.png" alt="Day 06" width="260" />
-  <img src="maps/30DayMapChallengeDay07-08.png" alt="Days 07-08 - Green and Blue" width="420" />
-  <img src="maps/30DayMapChallengeDay09.png" alt="Day 09" width="280" />
-  <img src="maps/30DayMapChallengeDay11.png" alt="Day 11 - 3D" width="260" />
-  <img src="maps/30DayMapChallengeDay12.png" alt="Day 12 - Population" width="260" />
-  <img src="maps/30DayMapChallengeDay13.png" alt="Day 13 - Natural Earth" width="420" />
-  <img src="maps/30DayMapChallengeDay14-16.png" alt="Days 14-16 - Bivariate Rural/Urban Population" width="260" />
-</p>
+### Static Maps
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Day 01 — Points</strong><br>
+      <em>K-Means Clustering of Chilean Wastewater Treatment Plants</em><br><br>
+      <img src="maps/30DayMapChallengeDay01.png" alt="Day 01 - Points" width="420" />
+    </td>
+    <td align="center" width="50%">
+      <strong>Day 02 — Lines</strong><br>
+      <em>Logarithmic Road Length on Easter Island (OSMnx)</em><br><br>
+      <img src="maps/30DayMapChallengeDay02.png" alt="Day 02 - Lines" width="420" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Day 03 — Polygons</strong><br>
+      <em>COVID-19 Deaths by Commune in O'Higgins Region (Jenks)</em><br><br>
+      <img src="maps/30DayMapChallengeDay03.png" alt="Day 03 - Polygons" width="420" />
+    </td>
+    <td align="center" width="50%">
+      <strong>Day 04 — Hexagons</strong><br>
+      <em>Hexagonal Elevation Map of Chiloé Province (SRTM)</em><br><br>
+      <img src="maps/30DayMapChallengeDay04.png" alt="Day 04 - Hexagons" width="420" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Day 05 — OpenStreetMap</strong><br>
+      <em>Road Intersections per Hexagon on Easter Island</em><br><br>
+      <img src="maps/30DayMapChallengeDay05.png" alt="Day 05 - OpenStreetMap" width="420" />
+    </td>
+    <td align="center" width="50%">
+      <strong>Day 06 — Red</strong><br>
+      <em>Elevation Contours of Easter Island (SRTM)</em><br><br>
+      <img src="maps/30DayMapChallengeDay06.png" alt="Day 06 - Red" width="420" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <strong>Days 07–08 — Green &amp; Blue</strong><br>
+      <em>Mental Disability Subsidy (Oct 2021): Beneficiaries (Green) &amp; Total Amount (Blue) across Central-South Chile</em><br><br>
+      <img src="maps/30DayMapChallengeDay07-08.png" alt="Days 07-08 - Green and Blue" width="760" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Day 09 — Monochrome</strong><br>
+      <em>Shaded Topographic Relief of O'Higgins Region</em><br><br>
+      <img src="maps/30DayMapChallengeDay09.png" alt="Day 09 - Monochrome" width="420" />
+    </td>
+    <td align="center" width="50%">
+      <strong>Day 11 — 3D</strong><br>
+      <em>3D Relief Extrusion of O'Higgins Region (Qgis2threejs)</em><br><br>
+      <img src="maps/30DayMapChallengeDay11.png" alt="Day 11 - 3D" width="420" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Day 12 — Population</strong><br>
+      <em>Block-Level Bivariate Age Density (&lt;5 vs. &gt;65) in Concepción</em><br><br>
+      <img src="maps/30DayMapChallengeDay12.png" alt="Day 12 - Population" width="420" />
+    </td>
+    <td align="center" width="50%">
+      <strong>Days 14–16 — Urban / Rural Bivariate</strong><br>
+      <em>Rural vs. Urban Population Distribution in O'Higgins Region (R)</em><br><br>
+      <img src="maps/30DayMapChallengeDay14-16.png" alt="Days 14-16 - Bivariate Rural/Urban Population" width="420" />
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <strong>Day 13 — Natural Earth</strong><br>
+      <em>Unsupervised K-Means Clustering of Global Ports (k = 3)</em><br><br>
+      <img src="maps/30DayMapChallengeDay13.png" alt="Day 13 - Natural Earth" width="760" />
+    </td>
+  </tr>
+</table>
 
 ### Animated Maps (Google Earth Engine)
 
-<p float="left">
-  <img src="maps/30DayMapChallengeDay17.gif" alt="Day 17 - Embalse Convento Viejo NDVI (1985-2019)" width="360" />
-  <img src="maps/30DayMapChallengeDay18.gif" alt="Day 18 - Embalse Convento Viejo Water (1985-2019)" width="360" />
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <strong>Day 17 — Land (NDVI, 1985–2019)</strong><br>
+      <em>Embalse Convento Viejo, Chile</em><br><br>
+      <img src="maps/30DayMapChallengeDay17.gif" alt="Day 17 - Embalse Convento Viejo NDVI (1985-2019)" width="380" />
+    </td>
+    <td align="center" width="50%">
+      <strong>Day 18 — Water (False Color NIR/R/G, 1985–2019)</strong><br>
+      <em>Embalse Convento Viejo, Chile</em><br><br>
+      <img src="maps/30DayMapChallengeDay18.gif" alt="Day 18 - Embalse Convento Viejo Water (1985-2019)" width="380" />
+    </td>
+  </tr>
+</table>
+
+---
 
 ## Repository Structure
 
 ```text
 .
-├── main.ipynb                  # Python workflows for Days 2, 7-8, 10, 12, 13, and extra experiments
+├── main.ipynb                  # Python workflows for Days 02, 07–08, 10, 12, and 13
 ├── notebooks/
 │   ├── day17-18.ipynb          # Google Earth Engine Landsat time-series GIFs (Embalse Convento Viejo)
 │   └── day19.ipynb             # Google Earth Engine cloud-masked Sentinel-2 RGB composite
 ├── script/
 │   ├── 30DayMapChallenge.R     # R bivariate choropleth map (O'Higgins Region, 2017 Chilean Census)
 │   └── theme_map.R             # Custom ggplot2 map theme helper
-├── maps/                       # Rendered static maps (PNG), animations (GIF), elbow plot, and 3D HTML export
-├── tmap_style_previews/        # Reference previews for built-in tmap styles
-├── 30DayMapChallenge.qgz       # QGIS project file
+├── maps/                       # Exported static PNGs, GEE GIFs, elbow plot, and 3D HTML scene
+│   ├── 30DayMapChallenge11.html # Interactive Qgis2threejs 3D viewer export
+│   └── kmeans_elbow.png        # Elbow method plot for Day 13 port clustering
+├── tmap_style_previews/        # Reference previews for built-in R tmap styles
+├── 30DayMapChallenge.qgz       # QGIS project containing map layouts and styling
 ├── 30DayMapChallenge.Rproj     # RStudio project file
-├── 30DayMapChallenge.Rmd       # R Markdown notebook (and rendered 30DayMapChallenge.html)
-├── ffmpeg code.txt             # Reference ffmpeg commands for assembling animation frames into MP4
+├── 30DayMapChallenge.Rmd       # R Markdown notebook (rendered to 30DayMapChallenge.html)
+├── ffmpeg code.txt             # Reference ffmpeg commands for encoding Day 10 frames into MP4
 └── xd.txt                      # R package installation/timing utility snippet
 ```
 
-## Workflows & Highlights
-
-- **Day 02 — Lines (`main.ipynb`):** Downloads and plots the OpenStreetMap street network for Easter Island, Chile using `osmnx`, exporting the graph to GeoPackage.
-- **Days 07–08 — Green and Blue (`main.ipynb`):** Joins Chilean municipal tabular data (`sdm-102021.csv`) with commune boundaries (`COMUNAS_2020.shp`) using `pandas` and `geopandas`.
-- **Day 10 — Raster (`main.ipynb`, `ffmpeg code.txt`):** Retrieves global ERA5 ocean wave reanalysis data (`cdsapi`), computes wave energy period and wave power with `xarray`/`rioxarray`, and renders global significant wave height (`swh`) frames with `cartopy` for video encoding via `ffmpeg`.
-- **Day 11 — 3D (`30DayMapChallenge.qgz`, `maps/30DayMapChallenge11.html`):** 3D map visualization built in QGIS and exported via the `Qgis2threejs` plugin.
-- **Day 12 — Population (`main.ipynb`):** Processes 2017 Chilean Census block-level microdata for Concepción (`geopandas`, `matplotlib`) and exports cleaned layers to GeoPackage.
-- **Day 13 — Natural Earth (`main.ipynb`):** Loads Natural Earth 10m vector layers (coastlines, oceans, ports), determines cluster count via the elbow method (`maps/kmeans_elbow.png`), and maps K-Means clusters of global ports (`scikit-learn`, `cartopy`).
-- **Days 14–16 — Bivariate Map (`script/30DayMapChallenge.R`, `script/theme_map.R`):** Creates a 3x3 bivariate choropleth map of rural vs. urban population for the O'Higgins Region (2017 Chilean Census) using `sf`, `ggplot2`, `cowplot`, and `ggsn`.
-- **Days 17–18 — Land & Water Time Series (`notebooks/day17-18.ipynb`):** Uses Google Earth Engine (`ee`) and `geemap` to generate 1985–2019 Landsat NDVI and false-color (NIR/Red/Green) animations of Embalse Convento Viejo, Chile.
-- **Day 19 — Island(s) (`notebooks/day19.ipynb`):** Builds a cloud-masked Sentinel-2 (`COPERNICUS/S2`) median RGB composite over the Juan Fernández Archipelago area in `geemap`.
+---
 
 ## Tech Stack
 
 - **Python:** `geopandas`, `pandas`, `numpy`, `matplotlib`, `cartopy`, `osmnx`, `xarray`, `rioxarray`, `cdsapi`, `scikit-learn`, `earthengine-api`, `geemap`, `ipywidgets`
 - **R:** `sf`, `tidyverse`, `ggplot2`, `cowplot`, `ggsn`, `viridis`, `raster`, `terra`, `tmap`, `classInt`, `spData`, `magrittr`, `rmarkdown`
-- **GIS & Media Tools:** QGIS (`Qgis2threejs` plugin), `ffmpeg`
+- **GIS & Media:** QGIS (`Qgis2threejs` plugin), `ffmpeg`
+
+---
 
 ## Setup & Usage
 
@@ -74,19 +169,26 @@ Additional datasets and project resources are available via [Google Drive](https
    cd 30DayMapChallenge2021
    ```
 
-2. **Data preparation:**
-   Raw spatial datasets under `data/` (and generated `.js` scene assets) are excluded via `.gitignore`. Download the external datasets from the [Google Drive folder](https://drive.google.com/drive/folders/1ECTE8wcxsj2rFyp0f8pB7K5HojM3LL0p?usp=sharing) and place them under `./data/` matching the paths referenced in the notebooks and R scripts.
+2. **Download external datasets:**
+   Download the spatial layers from the [Google Drive folder](https://drive.google.com/drive/folders/1ECTE8wcxsj2rFyp0f8pB7K5HojM3LL0p?usp=sharing) and place them under `./data/` matching the paths used in the notebooks and R scripts.
 
 3. **Run Python notebooks:**
-   Install the Python geospatial dependencies listed above in a Python 3.8+ environment, then launch Jupyter:
+   Install the Python geospatial dependencies listed above in a Python 3.8+ environment and launch Jupyter:
    ```bash
    jupyter notebook
    ```
-   - For `main.ipynb` (Day 10), configure a Copernicus Climate Data Store (`cdsapi`) API key before requesting ERA5 data.
-   - For `notebooks/day17-18.ipynb` and `notebooks/day19.ipynb`, authenticate your Google Earth Engine account when prompted (`ee.Authenticate()`).
+   - **Day 10 (`main.ipynb`):** Configure a Copernicus Climate Data Store (`cdsapi`) API key before downloading ERA5 data.
+   - **Days 17–19 (`notebooks/`):** Authenticate your Google Earth Engine account when prompted (`ee.Authenticate()`).
 
 4. **Run R scripts:**
-   Open `30DayMapChallenge.Rproj` in RStudio, source `script/theme_map.R`, and run `script/30DayMapChallenge.R` (note that `script/30DayMapChallenge.R` checks and installs required CRAN packages; adjust the hardcoded `lib` path if needed for your local R installation).
+   Open `30DayMapChallenge.Rproj` in RStudio, source `script/theme_map.R`, and run `script/30DayMapChallenge.R` (adjust the `lib` path if needed for your local R installation).
 
-5. **QGIS project:**
-   Open `30DayMapChallenge.qgz` in QGIS to inspect or re-export the GIS layouts and 3D scenes.
+5. **Inspect QGIS layouts & 3D scene:**
+   Open `30DayMapChallenge.qgz` in QGIS to inspect or re-export the cartographic layouts and `Qgis2threejs` 3D model.
+
+---
+
+## Author & Attribution
+
+- **Author:** Manuel Huerta ([@maniconaji](https://github.com/maniconaji))
+- **Challenge:** [#30DayMapChallenge](https://github.com/tjukanovt/30DayMapChallenge) by Topi Tjukanov
